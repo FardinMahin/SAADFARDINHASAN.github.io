@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -278,6 +277,52 @@
   body { background: #07090c; color: #ffffff; }
   nav.top { background: #000000; }
   section.alt { background: #0c1016; }
+
+  /* ===== Racing-style accents ===== */
+  /* Red-and-gold speed stripes across the top of the hero */
+  .hero::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; pointer-events: none;
+    background: repeating-linear-gradient(-45deg, var(--accent) 0 18px, var(--accent-2) 18px 26px, transparent 26px 40px);
+    opacity: 0.9;
+  }
+  /* Angled speed slash behind section headings */
+  .section-head .kicker {
+    display: inline-block; padding: 6px 14px 6px 10px; background: var(--accent); color: #fff !important;
+    transform: skewX(-12deg);
+  }
+  .section-head .kicker span, .section-head .kicker { transform: skewX(12deg); }
+  .section-head h2 { position: relative; padding-bottom: 14px; }
+  .section-head h2::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 120px; height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: skewX(-20deg);
+  }
+  /* Checkered finish-line divider between sections */
+  section.block + section.block, section.block + .contact {
+    border-top: 0;
+  }
+  .contact::before {
+    content: ""; display: block; height: 14px; margin-bottom: 56px;
+    background-image:
+      linear-gradient(45deg, #fff 25%, transparent 25%),
+      linear-gradient(-45deg, #fff 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #fff 75%),
+      linear-gradient(-45deg, transparent 75%, #fff 75%);
+    background-size: 28px 28px;
+    background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+    opacity: 0.15;
+  }
+  /* Red speed line that sweeps across project cards on hover */
+  .project { position: relative; }
+  .project::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+    background: var(--accent); transform: scaleY(0); transform-origin: top;
+    transition: transform .4s ease;
+  }
+  .project:hover::before { transform: scaleY(1); }
+  .project:hover { border-color: var(--accent); }
+  /* Stat numbers pick up a skewed racing look */
+  .stat strong { display: inline-block; transform: skewX(-8deg); }
   .hero h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0,0,0,0.6); }
   .hero .role, .hero .summary { color: #d7dee6; }
   .hero .btn { color: #ffffff; border-color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.25); }
@@ -452,7 +497,7 @@
     <div class="timeline">
       <div class="tl-item reveal">
         <span class="when">2026 &ndash; Present</span>
-        <h3>B.Eng. Future Automotive Engineering, Seoul National University of Science and Technology</h3>
+        <h3>B.Eng. Automotive Engineering, Seoul National University of Science and Technology</h3>
         <p>Relevant coursework: vehicle dynamics, powertrain systems, mechanical design.</p>
       </div>
       <div class="tl-item reveal">
