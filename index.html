@@ -263,6 +263,17 @@
   nav.top { background: #000; }
   .logo { text-transform: uppercase; font-weight: 900; }
   .design-card .overlay h3 { font-size: 2rem; }
+
+  /* Force readable text on the dark theme, regardless of device light/dark setting */
+  :root:not([data-theme="light"]) {
+    --text: #ffffff;
+    --muted: #c9d1d9;
+  }
+  .hero h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0,0,0,0.6); }
+  .hero .role, .hero .summary { color: #d7dee6; }
+  .hero .btn { color: #ffffff; border-color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.25); }
+  .hero .btn.primary { color: #ffffff; border-color: var(--accent); background: var(--accent); }
+  .hero .btn:hover { border-color: var(--accent-2); }
 </style>
 </head>
 <body>
