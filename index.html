@@ -279,13 +279,11 @@
   section.alt { background: #0c1016; }
 
   /* ===== Racing-style accents ===== */
-  /* Red-and-gold speed stripes across the top of the hero */
   .hero::after {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; pointer-events: none;
     background: repeating-linear-gradient(-45deg, var(--accent) 0 18px, var(--accent-2) 18px 26px, transparent 26px 40px);
     opacity: 0.9;
   }
-  /* Angled speed slash behind section headings */
   .section-head .kicker {
     display: inline-block; padding: 6px 14px 6px 10px; background: var(--accent); color: #fff !important;
     transform: skewX(-12deg);
@@ -297,7 +295,6 @@
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
     transform: skewX(-20deg);
   }
-  /* Checkered finish-line divider between sections */
   section.block + section.block, section.block + .contact {
     border-top: 0;
   }
@@ -312,7 +309,6 @@
     background-position: 0 0, 0 14px, 14px -14px, -14px 0;
     opacity: 0.15;
   }
-  /* Red speed line that sweeps across project cards on hover */
   .project { position: relative; }
   .project::before {
     content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
@@ -321,13 +317,27 @@
   }
   .project:hover::before { transform: scaleY(1); }
   .project:hover { border-color: var(--accent); }
-  /* Stat numbers pick up a skewed racing look */
   .stat strong { display: inline-block; transform: skewX(-8deg); }
   .hero h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0,0,0,0.6); }
   .hero .role, .hero .summary { color: #d7dee6; }
   .hero .btn { color: #ffffff; border-color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.25); }
   .hero .btn.primary { color: #ffffff; border-color: var(--accent); background: var(--accent); }
   .hero .btn:hover { border-color: var(--accent-2); }
+
+  /* Pitch video */
+  .video-frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+    border: 2px solid var(--accent); border-radius: 0; overflow: hidden;
+  }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 24px;
+    background: repeating-linear-gradient(-45deg, #0f1319 0 20px, #161c24 20px 40px);
+    color: #ffffff;
+  }
+  .video-placeholder p { color: var(--muted); margin: 8px 0 0; max-width: 420px; }
+  .video-tips { color: var(--muted); margin-top: 20px; }
 </style>
 </head>
 <body>
@@ -339,6 +349,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#pitch">Video</a></li>
       <li><a class="btn-resume" href="Resume.pdf" target="_blank">Resume</a></li>
     </ul>
   </div>
@@ -425,35 +436,25 @@
   </div>
 </section>
 
-<section class="block" id="designs">
+<section class="block" id="pitch">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">Design Gallery</span>
-      <h2>Designs</h2>
+      <span class="kicker">Personal Pitch</span>
+      <h2>Pitch Video</h2>
     </div>
-    <div class="gallery">
-      <div class="design-card reveal">
-        <img src="https://placehold.co/800x900?text=Design+1" alt="Design 1 description">
-        <div class="overlay">
-          <small>Suspension &middot; CAD</small>
-          <h3>Design Title One</h3>
-        </div>
-      </div>
-      <div class="design-card reveal">
-        <img src="https://placehold.co/800x900?text=Design+2" alt="Design 2 description">
-        <div class="overlay">
-          <small>Powertrain &middot; Simulation</small>
-          <h3>Design Title Two</h3>
-        </div>
-      </div>
-      <div class="design-card reveal">
-        <img src="https://placehold.co/800x900?text=Design+3" alt="Design 3 description">
-        <div class="overlay">
-          <small>Intelligent Vehicles</small>
-          <h3>Design Title Three</h3>
-        </div>
+    <div class="video-frame reveal">
+      <div class="video-placeholder">
+        <strong>1&ndash;2 minute pitch video</strong>
+        <p>Upload to YouTube or Vimeo (set to Unlisted), then replace this box with the embed code.</p>
       </div>
     </div>
+    <!--
+      To embed a YouTube video, replace the whole <div class="video-frame"> block above with:
+      <div class="video-frame reveal">
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Pitch video" allowfullscreen></iframe>
+      </div>
+    -->
+    <p class="video-tips reveal">Cover who you are, your key strengths, a project you are proud of, your career goal, and why a company should consider you.</p>
   </div>
 </section>
 
@@ -507,7 +508,6 @@
         <span class="when">2026 &ndash; Present</span>
         <h3>B.Eng. Future Automotive Engineering, Seoul National University of Science and Technology</h3>
         <p>Coursework in control systems, vehicle dynamics, intelligent vehicles, capstone design, powertrain design, and numerical analysis.</p>
-        
       </div>
       <div class="tl-item reveal">
         <span class="when">2024 &ndash; 2026</span>
