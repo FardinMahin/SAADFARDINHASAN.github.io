@@ -12,7 +12,7 @@
     --surface-2: #1a2430;
     --text: #e9eef3;
     --muted: #97a3b0;
-    --accent: #ff4d5e;
+    --accent: #ff2d3f;
     --accent-2: #ffb020;
     --border: #22303d;
     --radius: 16px;
@@ -222,7 +222,7 @@
     --bg: #07090c;
     --surface: #0f1319;
     --surface-2: #161c24;
-    --accent: #ff2d3f;
+    --accent: #ff4d5e;
     --accent-2: #ffc400;
     --border: #2b2b2b;
   }
@@ -279,11 +279,6 @@
   section.alt { background: #0c1016; }
 
   /* ===== Racing-style accents ===== */
-  .hero::after {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; pointer-events: none;
-    background: repeating-linear-gradient(-45deg, var(--accent) 0 18px, var(--accent-2) 18px 26px, transparent 26px 40px);
-    opacity: 0.9;
-  }
   .section-head .kicker {
     display: inline-block; padding: 6px 14px 6px 10px; background: var(--accent); color: #fff !important;
     transform: skewX(-12deg);
@@ -338,6 +333,7 @@
   }
   .video-placeholder p { color: var(--muted); margin: 8px 0 0; max-width: 420px; }
   .video-tips { color: var(--muted); margin-top: 20px; }
+
 </style>
 </head>
 <body>
@@ -392,6 +388,20 @@
 
       <article class="project reveal">
         <div class="project-media">
+          <img src="prototype.jpg" alt="Prototype of the active roll control system built by team SCT">
+        </div>
+        <div class="project-body">
+          <span class="tag">Control Engineering Design Project &middot; Team SCT</span>
+          <h3>Active Roll Control (ARC)</h3>
+          <p class="meta">Team Member, Controller Design and Simulation, Control Engineering Design Project, 2026</p>
+          <p>As part of a four-member team, I worked on active roll control (ARC) to reduce vehicle body roll during cornering. Roll angle was not directly measurable, so I used a Luenberger observer to estimate it from roll rate and lateral acceleration. The team compared a PD controller with a Kalman filter and LQR (LQG) design, with feedforward compensation for the lateral disturbance, within a 3000 N·m actuator limit.</p>
+          <div class="result"><strong>Result:</strong> The LQG controller reduced peak roll angle to 0.398 deg and peak roll rate to 3.30 deg/s, 36% and 25% below the PD controller (0.627 deg, 4.41 deg/s).</div>
+          <div class="chips"><span>MATLAB/Simulink</span><span>Luenberger Observer</span><span>PD Control</span><span>Kalman Filter</span><span>LQR</span></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-media">
           <img src="https://placehold.co/900x700?text=CAD+Render+or+Car+Photo" alt="CAD render of the front suspension upright">
         </div>
         <div class="project-body">
@@ -418,19 +428,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
-        <div class="project-media">
-          <img src="https://placehold.co/900x700?text=Capstone+Photo+or+Video+Still" alt="Capstone project prototype">
-        </div>
-        <div class="project-body">
-          <span class="tag">Capstone</span>
-          <h3>[Project Name]</h3>
-          <p class="meta">Team Member, [Course], [Year]</p>
-          <p>A short description of the problem your team solved, your part in the solution, and how you tested the result.</p>
-          <div class="result"><strong>Result:</strong> [Measurable outcome, such as cost, weight, or performance gain].</div>
-          <div class="chips"><span>Tool 1</span><span>Tool 2</span><span>Tool 3</span></div>
-        </div>
-      </article>
+      
 
     </div>
   </div>
@@ -445,10 +443,9 @@
     <div class="video-frame reveal">
       <iframe src="https://www.youtube.com/embed/Dc96q37DfB0" title="Pitch video" allowfullscreen></iframe>
     </div>
-    <p class="video-tips reveal">My background, engineering interests, practical experience, and future career goals.</p>
+    <p class="video-tips reveal">Cover who you are, your key strengths, a project you are proud of, your career goal, and why a company should consider you.</p>
   </div>
 </section>
-
 
 <section class="block alt" id="skills">
   <div class="wrap">
