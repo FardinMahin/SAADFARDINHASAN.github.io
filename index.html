@@ -434,6 +434,31 @@
         </div>
       </article>
 
+      <article class="project reveal" style="grid-template-columns: 1fr;">
+        <div class="project-body">
+          <span class="tag">Intelligent Vehicle &middot; Course Project</span>
+          <h3>Sensor-Fusion Localization and Path Tracking</h3>
+          <p class="meta">Individual Project, Intelligent Vehicle (192037-41001), 2026</p>
+          <p>Built an Extended Kalman Filter that fuses noisy GNSS, wheel-speed, and IMU data, then tuned a steering controller to follow a 930 m reference path in a closed-loop MATLAB/Simulink simulation. I completed the state estimator and the path-tracking controller in the provided template.</p>
+          <div class="result"><strong>Result:</strong> The EKF reduced position error to 0.013 m RMSE, about seven times lower than the raw GNSS noise (0.10 m). Raising the lateral gain K1 from 0.10 to 0.20 cut signed-distance RMS from 0.41 to 0.21 m with almost no extra steering effort (2.52 vs 2.51 deg RMS).</div>
+          <div class="chips"><span>MATLAB/Simulink</span><span>Extended Kalman Filter</span><span>Sensor Fusion</span><span>Path Tracking</span><span>Gain Tuning</span></div>
+          <div class="project-media-strip">
+            <figure>
+              <img src="iv_media/fig1_trajectory.png" alt="True and estimated vehicle trajectories over the 930 m run">
+              <figcaption>True and estimated trajectories</figcaption>
+            </figure>
+            <figure>
+              <img src="iv_media/fig2_localization_error.png" alt="Localization error over time: position and yaw">
+              <figcaption>Localization error over time</figcaption>
+            </figure>
+            <figure>
+              <img src="iv_media/fig3_signed_distance.png" alt="Signed distance error from the reference path">
+              <figcaption>Signed distance error from the path</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
       <article class="project reveal">
         <div class="project-media">
           <img src="https://placehold.co/900x700?text=Dyno+Chart+or+Test+Photo" alt="Dyno test data chart">
@@ -568,4 +593,3 @@
 </script>
 </body>
 </html>
-
