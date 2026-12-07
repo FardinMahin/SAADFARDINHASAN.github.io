@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -335,6 +334,18 @@
   .video-placeholder p { color: var(--muted); margin: 8px 0 0; max-width: 420px; }
   .video-tips { color: var(--muted); margin-top: 20px; }
 
+
+  /* Project media strip */
+  .project-media-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+    margin-top: 22px;
+  }
+  .project-media-strip figure { margin: 0; }
+  .project-media-strip img {
+    width: 100%; height: 160px; object-fit: contain; background: #fff; border-radius: 8px;
+    border: 1px solid var(--border); display: block;
+  }
+  .project-media-strip figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -387,17 +398,28 @@
 
     <div class="projects">
 
-      <article class="project reveal">
-        <div class="project-media">
-          <img src="prototype.jpg" alt="Prototype of the active roll control system built by team SCT">
-        </div>
+      <article class="project reveal" style="grid-template-columns: 1fr;">
         <div class="project-body">
-          <span class="tag">Control Engineering Design Project &middot; Team SCT</span>
-          <h3>Active Roll Control (ARC)</h3>
-          <p class="meta">Team Member, Controller Design and Simulation, Control Engineering Design Project, 2026</p>
-          <p>As part of a four-member team, I worked on active roll control (ARC) to reduce vehicle body roll during cornering. Roll angle was not directly measurable, so I used a Luenberger observer to estimate it from roll rate and lateral acceleration. The team compared a PD controller with a Kalman filter and LQR (LQG) design, with feedforward compensation for the lateral disturbance, within a 3000 N·m actuator limit.</p>
-          <div class="result"><strong>Result:</strong> The LQG controller reduced peak roll angle to 0.398 deg and peak roll rate to 3.30 deg/s, 36% and 25% below the PD controller (0.627 deg, 4.41 deg/s).</div>
-          <div class="chips"><span>MATLAB/Simulink</span><span>Luenberger Observer</span><span>PD Control</span><span>Kalman Filter</span><span>LQR</span></div>
+          <span class="tag">Control Engineering Team Project &middot; Team Actu8</span>
+          <h3>Active Suspension Control for Ride Comfort and Pitch Reduction</h3>
+          <p class="meta">Team Member, Control Engineering Team Project, 2026</p>
+          <p>Designed an active suspension controller to reduce body motion on a sine-wave road at 20 m/s. The controller was designed on a quarter-car model and validated on the provided nonlinear half-car Simulink model, with a 10 Hz actuator and a 2000 N force limit. Task 1 minimized peak body acceleration, and Task 2 also weighted pitch rate.</p>
+          <div class="result"><strong>Result:</strong> Peak body acceleration dropped 48% (2.963 to 1.537 m/s²) and peak pitch rate fell from 14.95 to 5.22 deg/s. The Task 2 controller cut the combined acceleration and pitch metric by 62% versus passive suspension.</div>
+          <div class="chips"><span>MATLAB/Simulink</span><span>Quarter-car Model</span><span>Static Output Feedback</span><span>LQR</span><span>Nelder–Mead Optimization</span></div>
+          <div class="project-media-strip">
+            <figure>
+              <img src="project_media/figure_01.png" alt="Passive suspension response: body acceleration and pitch rate">
+              <figcaption>Passive baseline: body acceleration and pitch rate</figcaption>
+            </figure>
+            <figure>
+              <img src="project_media/figure_10.png" alt="Comparison of controllers on the half-car model">
+              <figcaption>Controller comparison on the half-car model</figcaption>
+            </figure>
+            <figure>
+              <img src="project_media/figure_11.png" alt="Time response of the Task 2 controller">
+              <figcaption>Task 2 controller time response</figcaption>
+            </figure>
+          </div>
         </div>
       </article>
 
